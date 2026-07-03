@@ -12,7 +12,7 @@ app.use(express.static('public'));
 
 // --- CONFIGURATION TIKTOK ---
 // REMPLACE CECI PAR TON PSEUDO TIKTOK (sans le @)
-let tiktokUsername = "ton_pseudo_tiktok"; 
+let tiktokUsername = "monoxot"; 
 
 let tiktokLiveConnection = new WebcastPushConnection(tiktokUsername);
 
