@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Overlay Enchères TikTok</title>
+    <!-- Chargement de Socket.io pour écouter le serveur -->
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        /* Fond transparent vital pour OBS */
+        body {
+            background-color: transparent;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Empêche les barres de défilement */
+        }
+
+        #auction-box {
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid #00f2fe; /* Couleur néon */
+            border-radius: 15px;
+            padding: 20px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 0 15px #00f2fe;
+            margin: 20px;
+        }
+
+        .event {
+            margin-top: 15px;
+            animation: popIn 0.5s ease-out; /* Animation d'apparition */
+        }
+
+        .coins {
+            color: gold;
+            font-size: 28px;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auction-box">
+        <h2>🏆 Dernière Enchère</h2>
+        <div id="latest-bid">En attente de cadeaux...</div>
+    </div>
+
+    <script>
+        const socket = io();
+
+        // Quand le serveur reçoit un cadeau de TikTok
+        socket.on('tiktok-gift', (data) => {
+            const bidDiv = document.getElementById('latest-bid');
+            
+            // Mise à jour de l'affichage avec le dernier donateur
+            bidDiv.innerHTML = `
+                <div class="event">
+                    <img src="${data.avatar}" width="60" style="border-radius:50%; border: 2px solid white;"><br>
+                    <strong>@${data.user}</strong><br>
+                    <span class="coins">+ ${data.coins} Pièces !</span>
+                </div>
+            `;
+            
+            // Astuce : tu peux ajouter un son ici si tu le souhaites plus tard
+        });
+    </script>
+</body>
+</html>
